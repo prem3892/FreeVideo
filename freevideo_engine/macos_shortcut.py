@@ -22,7 +22,11 @@ class VerificationFailed(OSError):
 
 
 def desktop_directory():
-    from PySide6.QtCore import QStandardPaths
+    try:
+        from PySide6.QtCore import QStandardPaths
+    except ImportError as error:
+        # A source checkout runs ComfyUI without the app's Qt: there is no app to link to.
+        raise OSError('Open FreeVideo.app to create its desktop shortcut') from error
     value = QStandardPaths.writableLocation(QStandardPaths.DesktopLocation)
     if not value:
         raise OSError('macOS could not locate your desktop folder')

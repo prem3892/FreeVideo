@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "device_backend": "mps",
+  "hardware": {
+    "gpu_name": "Apple M1 Pro",
+    "system": "Darwin",
+    "device_backend": "mps",
+    "memory_model": "unified",
+    "ram_total": 17179869184,
+    "ram_available": 4505518080
+  },
+  "paths": {
+    "vdn": {
+      "path": "/Users/apple/Documents/projects/FreeVideo/vendor/vdn",
+      "exists": true
+    },
+    "base": {
+      "path": "/Users/apple/Documents/projects/FreeVideo/models/vdn/h3-base",
+      "exists": true
+    },
+    "checkpoint": {
+      "path": "/Users/apple/Documents/projects/FreeVideo/models/vdn/stage-dmd-step-250",
+      "exists": true
+    },
+    "comfy": {
+      "path": "/Users/apple/Documents/projects/FreeVideo/vendor/h3-text-encoder",
+      "exists": true
+    },
+    "cache": {
+      "path": "/Users/apple/Documents/projects/FreeVideo/prepared/edge-da37681f5a1f7015/int8-convrot/cache",
+      "exists": true
+    }
+  },
+  "ready": true,
+  "kernel_probes": [
+    {
+      "backend": "mps",
+      "dtype": "torch.float32",
+      "status": "complete",
+      "relative_rmse": 3.205375547507176e-07,
+      "relative_rmse_limit": 0.0001
+    },
+    {
+      "backend": "mps",
+      "dtype": "torch.bfloat16",
+      "status": "complete",
+      "relative_rmse": 0.0036823294003025583,
+      "relative_rmse_limit": 0.01
+    },
+    {
+      "backend": "linear",
+      "status": "complete",
+      "storage_decode_exact": true
+    },
+    {
+      "backend": "encoder-nvfp4",
+      "status": "complete",
+      "storage_decode_exact": true
+    }
+  ],
+  "usable_attention_backends": [
+    "mps"
+  ],
+  "failed_optional_backends": [],
+  "validation": "Small native operations only; not full-video capacity, performance or quality validation",
+  "versions": {
+    "torch": "2.13.0",
+    "torchvision": "0.28.0",
+    "torchaudio": "2.11.0",
+    "safetensors": "0.8.0",
+    "diffusers": "0.40.0.dev0"
+  },
+  "budget": {
+    "enforced": true,
+    "memory_model": "unified",
+    "admission": {
+      "allocator_limit_bytes": 2147483648,
+      "bounds": {
+        "planning_budget_bytes": 2147483648,
+        "recommended_working_set_bytes": 12713115648,
+        "physical_capacity_after_reserve_bytes": 16106127360,
+        "live_pool_capacity_bytes": 3283353600
+      },
+      "owned_driver_bytes": 393216,
+      "growth_reserve_bytes": 1073741824
+    },
+    "effective_allocator_limit_bytes": 2147483648,
+    "capacity_trial_limit_enforced": false,
+    "scope": "MPS allocator only; CPU allocations and other applications share physical RAM and need a host guard."
+  },
+  "identity": {
+    "device_backend": "mps",
+    "gpu": "Apple M1 Pro",
+    "macos": "27.2",
+    "torch": "2.13.0",
+    "packages": {
+      "mlx": "0.32.3",
+      "mlx-metal": "0.32.3"
+    },
+    "mps_fast_math": "0",
+    "mps_prefer_metal": "0",
+    "mps_cpu_fallback": "0",
+    "deterministic": false,
+    "backend_source_sha256": {
+      "__init__.py": "f87a47c50e1574422721f11ebb40c2615eb69014f3c2b0524eb1f876081e903e",
+      "base.py": "9c111b0ce3819ae26d8591985323ae9ab0a613c9e71dd8885561fb2fcef4c5d3",
+      "mps.py": "484cdfb893ec6016cfce7334885359a99db0e631435eda1efe1b1c1ce44fc287",
+      "mps_attention.py": "eb6f3570814fac398ced8056f95a05af41883691bb94d3abf204ad729f803e96",
+      "mps_weights.py": "7d6c1a2f1298a19c72685ef947639cb5e7c8d2dbc142334751d6cd9e49e69d71",
+      "mps_fp8.py": "2e0b6e4448059f0d99d8883e3fdb7878ddc6e0b081bd35b6a3b231cf380aea6d",
+      "mps_nvfp4.py": "70b14f285033f545e85286110a5a44aa3233aa3b4a124a238a5faab405dafa7f",
+      "mps_linear.py": "8def5119073c6819e4cc6bdadcb42caf6c35ab1c8aaa46b4a995a59dd2bafe16",
+      "mps_delta.py": "673d05b272a51c710c6ecef9f9d0f2efb3d273d73fe5ff1bc37d0567fb005a50",
+      "mps_features.py": "e5fbc5204060007e3fa45eeda6d82caa96dd71704ed6279766a09e0711cf11b6",
+      "mps_qk.py": "51f39ad9e6a2a8a7cdb54d660f313c76cd7820fac5cf5bfb7e95e95a905ed942",
+      "mps_mlx_attention.py": "f163e04929344915c235401453626e711a798a3a83c2d6ad851a55dffbd36420",
+      "mps_vae.py": "ca82e4eeff40e76948bec32fe79e1352e8e8dccb3b85b43ea2ed2a35799bc298",
+      "mps_blocks.py": "c5661957a7dcc3a8b702dcdedae24563a54cd4eb90c8675095761220b9af715f",
+      "mps_grouped_qkv.py": "9689cc81b498235d29c970a65a29e6bd7b62f9583cfb048424e5ab2cf4fa93f5",
+      "mps_vae_encode.py": "24c8599c1934f4a9c99ac82813d08d350aafa892a96b70aaaba67832dea924a9",
+      "mps_modulation.py": "0c91dfb3dee4c686f902e4eeb47509d2edc2da8ab9250c20a7618ad5224cb8ba",
+      "mps_int8.py": "3488352d43a9e23c25204b1ab3715094e6ad4ae6d1354af6083ec5e945de9083"
+    },
+    "runtime_source_sha256": {
+      "macos_runtime.py": "908ddb78c6d349da1fe7859814cb7292686446ec598ab34ef3c574f32bd6b79c",
+      "macos_vdn.py": "1e5a74961c9a1f29faddd6d8ffba4cceb8339e9cf661f33448023be859f25581",
+      "macos_decode.py": "0d4b813f6e87bc3949ec67a4efc01cbcd0f3585ba0b16e7211e2fe25a556a89f",
+      "macos_encoder.py": "f5f62482f360b3f430fcfe9a521ce80636d781832954187266cb5a74693e253c",
+      "macos_encoder_attention.py": "4612df4c34962202a5e85adfb1c718999a1aae18e4cd5091e33c14b8a53c9de5",
+      "macos_encoder_linear.py": "48cb268cc88b687b6088672e543b117a336beff33c3d068c39152315ac27c889",
+      "macos_compute.py": "ffd7ab7f1327757f4344e9625459eb7cdf8424f9d893124e055e00eebe611e31",
+      "macos_stages.py": "f8f720cc9d13c1e56ee80870a3f3015705b80ef48a2fe43b73ec27d2e21e1de1",
+      "macos_decode_tiles.py": "5da7d695b437a882f0a46fd8ff63437d6ec10e55abae493f3c2c872e1e350e27",
+      "latent_upscale.py": "383497e50299282eda26436bb123776ba528eddd67ec9a18cc918ccaeb8651dd"
+    }
+  }
+}

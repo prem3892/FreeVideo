@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "partial": true,
+  "bytes": 15687142551,
+  "read_bytes": 784957440,
+  "memory_allowance_bytes": 784957440,
+  "system_reserve_bytes": 2147483648,
+  "scope": "Reclaimable OS file cache; no private model copy or GPU allocation",
+  "reason": "The first part of the files is read; the rest loads on demand",
+  "purpose": "startup",
+  "state": "partial",
+  "done_bytes": 784957440,
+  "elapsed_seconds": 0.24370683299639495,
+  "bytes_per_second": 3221134968.940828,
+  "files": [
+    "/Users/apple/Documents/projects/FreeVideo/models/encoder/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+  ],
+  "completed_epoch": 1795084959.129376
+}
